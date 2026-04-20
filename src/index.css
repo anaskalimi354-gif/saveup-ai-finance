@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* SaveUp — Dark fintech design system. All colors HSL. */
+
+@layer base {
+  :root {
+    /* Light mode (kept usable; default app is dark) */
+    --background: 220 30% 98%;
+    --foreground: 222 35% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 35% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 35% 12%;
+
+    --primary: 158 84% 42%;
+    --primary-foreground: 222 47% 8%;
+    --primary-glow: 158 90% 55%;
+
+    --secondary: 220 20% 94%;
+    --secondary-foreground: 222 35% 14%;
+
+    --muted: 220 20% 94%;
+    --muted-foreground: 222 12% 45%;
+
+    --accent: 268 83% 62%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 158 84% 42%;
+    --success-foreground: 222 47% 8%;
+    --warning: 38 95% 55%;
+    --warning-foreground: 222 47% 8%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 20% 88%;
+    --input: 220 20% 88%;
+    --ring: 158 84% 42%;
+
+    --radius: 1rem;
+
+    --gradient-primary: linear-gradient(135deg, hsl(158 84% 42%), hsl(180 90% 50%));
+    --gradient-accent: linear-gradient(135deg, hsl(268 83% 62%), hsl(320 80% 60%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(158 84% 42% / 0.18), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(268 83% 62% / 0.18), transparent 60%);
+    --shadow-glow: 0 20px 60px -20px hsl(158 90% 55% / 0.45);
+    --shadow-elevated: 0 20px 50px -25px hsl(222 60% 4% / 0.5);
+    --glass-bg: hsl(222 30% 12% / 0.6);
+    --glass-border: hsl(220 20% 100% / 0.08);
+
+    --sidebar-background: 222 35% 8%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 158 84% 42%;
+    --sidebar-primary-foreground: 222 47% 8%;
+    --sidebar-accent: 222 30% 14%;
+    --sidebar-accent-foreground: 220 15% 95%;
+    --sidebar-border: 222 25% 18%;
+    --sidebar-ring: 158 84% 42%;
+  }
+
+  .dark {
+    --background: 222 47% 5%;
+    --foreground: 210 30% 96%;
+
+    --card: 222 38% 9%;
+    --card-foreground: 210 30% 96%;
+
+    --popover: 222 40% 8%;
+    --popover-foreground: 210 30% 96%;
+
+    --primary: 158 84% 48%;
+    --primary-foreground: 222 47% 6%;
+    --primary-glow: 158 90% 60%;
+
+    --secondary: 222 30% 14%;
+    --secondary-foreground: 210 30% 96%;
+
+    --muted: 222 25% 14%;
+    --muted-foreground: 220 12% 65%;
+
+    --accent: 268 83% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --success: 158 84% 48%;
+    --success-foreground: 222 47% 6%;
+    --warning: 38 95% 60%;
+    --warning-foreground: 222 47% 6%;
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 25% 18%;
+    --input: 222 25% 18%;
+    --ring: 158 84% 48%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(158 84% 48%), hsl(180 95% 55%));
+    --gradient-accent: linear-gradient(135deg, hsl(268 83% 65%), hsl(320 80% 60%));
+    --gradient-hero: radial-gradient(ellipse at top, hsl(158 84% 48% / 0.22), transparent 60%),
+                     radial-gradient(ellipse at bottom right, hsl(268 83% 65% / 0.18), transparent 60%);
+    --shadow-glow: 0 20px 60px -20px hsl(158 90% 60% / 0.5);
+    --shadow-elevated: 0 25px 60px -25px hsl(0 0% 0% / 0.7);
+    --glass-bg: hsl(222 38% 10% / 0.6);
+    --glass-border: hsl(220 30% 100% / 0.08);
+
+    --sidebar-background: 222 47% 5%;
+    --sidebar-foreground: 220 15% 85%;
+    --sidebar-primary: 158 84% 48%;
+    --sidebar-primary-foreground: 222 47% 6%;
+    --sidebar-accent: 222 30% 12%;
+    --sidebar-accent-foreground: 220 15% 95%;
+    --sidebar-border: 222 25% 16%;
+    --sidebar-ring: 158 84% 48%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply dark; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv11", "ss01";
+    background-image: var(--gradient-hero);
+    background-attachment: fixed;
+  }
+}
+
+@layer components {
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+  }
+  .glass-card {
+    @apply glass rounded-2xl;
+    box-shadow: var(--shadow-elevated);
+  }
+  .gradient-text {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow {
+    box-shadow: var(--shadow-glow);
+  }
+}
